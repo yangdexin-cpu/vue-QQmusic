@@ -45,7 +45,7 @@ export default {
 		back() {
 			this.$router.go(-1)
 		},
-		handleRegister() {
+		async handleRegister() {
 			this.errorMsg = ''
 			this.successMsg = ''
 			
@@ -79,17 +79,15 @@ export default {
 				return
 			}
 			
-			const result = this.registerUser({
+			const result = await this.registerUser({
 				phone: this.phone,
 				password: this.password,
 				username: '用户' + this.phone.slice(-4)
 			})
 			
 			if (result.success) {
-				this.successMsg = '注册成功，2秒后跳转到登录页面...'
-				setTimeout(() => {
-					this.$router.push('/login')
-				}, 2000)
+				this.successMsg = '注册成功，正在跳转到登录页面...'
+				this.$router.push('/login')
 			} else {
 				this.errorMsg = result.message
 			}
