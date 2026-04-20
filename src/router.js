@@ -23,7 +23,7 @@ export default new Router({
     {
       path:'/singerlist',
       name:'singerlist',
-      component: () => import('./views/Singerlist.vue'),
+      component: () => import('./views/SIngerlist.vue'),
       children:[
         {
           path:'/singerlist/singer/:id',
@@ -58,6 +58,21 @@ export default new Router({
       path:'/user',
       name:'user',
       component:() => import('./views/User.vue')
+    },
+    {
+      path:'/login',
+      name:'login',
+      component:() => import('./views/Login.vue')
+    },
+    {
+      path:'/register',
+      name:'register',
+      component:() => import('./views/Register.vue')
+    },
+    {
+      path:'/statistics',
+      name:'statistics',
+      component:() => import('./views/Statistics.vue')
     }
   ]
 })

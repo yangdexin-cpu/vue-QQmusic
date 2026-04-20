@@ -1,10 +1,19 @@
 <template>
 	<transition name="slide">
 		<div class="user">
-			<div class="top">
+			<div class="user-info-bar">
 				<div class="back-warpper">
 					<i class="iconfont icon-zuojiantou back-i" @click="back"></i>
 				</div>
+				<div class="user-info">
+					<span class="user-name">{{ username }}</span>
+					<button class="statistics-btn" @click="goToStatistics">数据统计</button>
+				</div>
+				<div class="logout-btn" @click="handleLogout">
+					<i class="iconfont icon-tuichu"></i>
+				</div>
+			</div>
+			<div class="top">
 				<div class="switch">
 					<div class="switch-item" :class="{active:selected==='mylikeSongs'}" @click="switchItem('mylikeSongs')">我喜欢的</div>
 					<div class="switch-item" :class="{active:selected==='playHistory'}" @click="switchItem('playHistory')">最近听的</div>
@@ -71,11 +80,15 @@
 				'playHistory',
 				'playlist',
 				'mode',
-				'other'
+				'other',
+				'currentUser'
 			]),
 			...mapGetters([
 				'currentSong'
 			]),
+			username() {
+				return this.currentUser ? this.currentUser.username : '用户'
+			}
 		},
 		methods:{
 			...mapMutations([
@@ -85,13 +98,23 @@
 				'setPlayingState',
 				'setCurrentIndex',
 				'setPlaylist',
-				'setOther'
+				'setOther',
+				'logout'
 			]),
 			...mapActions ([
 				'selectPlay'
 			]),
 			back() {
 				this.$router.go(-1)
+			},
+			goToStatistics() {
+				this.$router.push('/statistics')
+			},
+			handleLogout() {
+				MessageBox.confirm('确定要退出登录吗？').then(() => {
+					this.logout()
+					this.$router.push('/login')
+				}, () => {})
 			},
 			switchItem(a) {
 				this.selected = a
@@ -164,21 +187,63 @@
 		background-color: #fff;
 		overflow: auto;
 	}
+	.user-info-bar{
+		position: fixed;
+		z-index: 8;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 50px;
+		background-color: #31c27c;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 15px;
+		box-sizing: border-box;
+	}
+	.user-info-bar .back-i{
+		font-size: 25px;
+		color: #fff;
+		cursor: pointer;
+	}
+	.user-info{
+		display: flex;
+		align-items: center;
+		gap: 15px;
+	}
+	.user-name{
+		font-size: 16px;
+		color: #fff;
+		font-weight: bold;
+	}
+	.statistics-btn{
+		background-color: #ff6b35;
+		color: #fff;
+		border: none;
+		padding: 6px 16px;
+		border-radius: 20px;
+		font-size: 14px;
+		cursor: pointer;
+		font-weight: bold;
+	}
+	.statistics-btn:active{
+		background-color: #e55a2b;
+	}
+	.logout-btn{
+		cursor: pointer;
+	}
+	.logout-btn .iconfont{
+		font-size: 22px;
+		color: #fff;
+	}
 	.top{
 		position: fixed;
 		z-index: 7;
-		top: 0;
+		top: 50px;
 		width: 100%;
 		height: 44px;
 		line-height: 44px;
 		background-color: #fff;
-	}
-	.top .back-i{
-		position: absolute;
-	    z-index: 10;
-	    left: 15px;
-	    font-size: 25px;
-	    color: #31c27c;
 	}
 	.switch{
 		width: 240px;
@@ -202,7 +267,7 @@
 		background-color: #31c27c;
 	}
 	.container-item{
-		margin: 44px 0 80px;
+		margin: 94px 0 80px;
 		overflow: hidden;
 	}
 	.item{

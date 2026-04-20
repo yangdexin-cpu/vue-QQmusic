@@ -2,9 +2,10 @@
 	<div class="index-header">
 		<div class="top">
 			<i class="music-logo"></i>
-			<router-link to="/user">
+			<div class="user-icon" @click="handleUserClick">
 				<i class="iconfont icon-wode"></i>
-			</router-link>
+				<span v-if="isLoggedIn" class="login-status">已登录</span>
+			</div>
 		</div>
 		<div class="nav">
 			<router-link to="/index" class="nav-item">推荐</router-link>
@@ -15,8 +16,21 @@
 	</div>
 </template>
 <script>
+	import { mapState } from 'vuex'
+	
 	export default {
-		
+		computed: {
+			...mapState(['isLoggedIn'])
+		},
+		methods: {
+			handleUserClick() {
+				if (this.isLoggedIn) {
+					this.$router.push('/user')
+				} else {
+					this.$router.push('/login')
+				}
+			}
+		}
 	}
 </script>
 <style scoped lang="scss">
@@ -40,6 +54,16 @@
             color: #fff;
 	    }
     } 
+	.user-icon{
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+	}
+	.login-status{
+		font-size: 12px;
+		color: #fff;
+		margin-left: 5px;
+	}
         
        
 	.nav{

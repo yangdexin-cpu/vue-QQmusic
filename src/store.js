@@ -22,6 +22,9 @@ export default new Vuex.Store({
     mylikeSongs: localStorage['mylikeSongs'] ? JSON.parse(localStorage['mylikeSongs']) : [],
     playHistory: localStorage['playHistory'] ? JSON.parse(localStorage['playHistory']) : [],
     searchHistory: localStorage['searchHistory'] ? JSON.parse(localStorage['searchHistory']) : [],
+    isLoggedIn: localStorage['isLoggedIn'] === 'true', //登录状态
+    currentUser: localStorage['currentUser'] ? JSON.parse(localStorage['currentUser']) : null, //当前登录用户
+    users: localStorage['users'] ? JSON.parse(localStorage['users']) : [], //所有注册用户
   },
   getters: {
     currentSong(state) {
@@ -88,6 +91,25 @@ export default new Vuex.Store({
     clearList(state, key) {
       state[key] = []
       localStorage.setItem(key, JSON.stringify(state[key]))
+    },
+    //用户登录
+    login(state, user) {
+      state.isLoggedIn = true
+      state.currentUser = user
+      localStorage.setItem('isLoggedIn', 'true')
+      localStorage.setItem('currentUser', JSON.stringify(user))
+    },
+    //用户登出
+    logout(state) {
+      state.isLoggedIn = false
+      state.currentUser = null
+      localStorage.removeItem('isLoggedIn')
+      localStorage.removeItem('currentUser')
+    },
+    //用户注册
+    register(state, user) {
+      state.users.push(user)
+      localStorage.setItem('users', JSON.stringify(state.users))
     }
   },
 
@@ -114,6 +136,43 @@ export default new Vuex.Store({
       }
         commit('setCurrentIndex', index)
         commit('setPlayingState', true)
+    },
+    //注册用户
+    registerUser({
+      commit,
+      state
+    }, user) {
+      //检查手机号是否已注册
+      const exists = state.users.find(u => u.phone === user.phone)
+      if (exists) {
+        return {
+          success: false,
+          message: '该手机号已注册'
+        }
+      }
+      commit('register', user)
+      return {
+        success: true,
+        message: '注册成功'
+      }
+    },
+    //登录用户
+    loginUser({
+      commit,
+      state
+    }, user) {
+      const foundUser = state.users.find(u => u.phone === user.phone && u.password === user.password)
+      if (foundUser) {
+        commit('login', foundUser)
+        return {
+          success: true,
+          message: '登录成功'
+        }
+      }
+      return {
+        success: false,
+        message: '手机号或密码错误'
+      }
     }
   }
 })
