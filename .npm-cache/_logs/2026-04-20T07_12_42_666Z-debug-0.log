@@ -7,6 +7,7 @@
 6 silly config load:file:C:\Users\%USERNAME%\AppData\Roaming\npm\etc\npmrc
 7 verbose title npm run serve
 8 verbose argv "run" "serve"
-9 verbose logfile logs-max:10 dir:D:\AAA-workPlace\vue-QQmusic\.npm-cache\_logs\2026-04-20T01_00_35_610Z-
-10 verbose logfile D:\AAA-workPlace\vue-QQmusic\.npm-cache\_logs\2026-04-20T01_00_35_610Z-debug-0.log
-11 silly logfile done cleaning log files
+9 verbose logfile logs-max:10 dir:D:\AAA-workPlace\vue-QQmusic\.npm-cache\_logs\2026-04-20T07_12_42_666Z-
+10 verbose logfile D:\AAA-workPlace\vue-QQmusic\.npm-cache\_logs\2026-04-20T07_12_42_666Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files

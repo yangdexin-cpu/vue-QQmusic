@@ -10,6 +10,7 @@
 		<div class="nav">
 			<router-link to="/index" class="nav-item">推荐</router-link>
 			<router-link to="/singerlist" class="nav-item">歌手</router-link>
+			<router-link to="/children" class="nav-item">儿童</router-link>
 			<router-link to="/toplists" class="nav-item">排行榜</router-link>
 			<router-link to="/search" class="nav-item">搜索</router-link>
 		</div>
