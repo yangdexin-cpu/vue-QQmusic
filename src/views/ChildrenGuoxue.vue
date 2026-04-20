@@ -1,44 +1,41 @@
 <template>
 	<div class="guoxue-container">
-		<div class="guoxue-header">
-			<div class="back-wrapper">
+		<div class="header-bar">
+			<div class="back-warpper">
 				<i class="iconfont icon-zuojiantou back-i" @click="back"></i>
 			</div>
-			<h2 class="title">📚 国学启蒙</h2>
+			<h2 class="title">国学启蒙</h2>
 		</div>
 		
-		<div class="guoxue-content">
+		<div class="content">
 			<div class="welcome-card">
-				<div class="decoration">
-					<span class="deco-left">❀</span>
-					<span class="deco-text">腹有诗书气自华</span>
-					<span class="deco-right">❀</span>
-				</div>
+				<span class="welcome-icon">📚</span>
+				<p class="welcome-text">腹有诗书气自华</p>
 				<p class="welcome-desc">小朋友，让我们一起走进博大精深的国学世界吧！</p>
 			</div>
 			
-			<div class="category-section">
+			<div class="filter-section">
 				<div class="category-tabs">
 					<div 
 						class="category-tab" 
 						:class="{active: selectedCategory === 'classic'}"
 						@click="selectCategory('classic')"
-					>📜 蒙学经典</div>
+					>蒙学经典</div>
 					<div 
 						class="category-tab" 
 						:class="{active: selectedCategory === 'poetry'}"
 						@click="selectCategory('poetry')"
-					>🎋 诗词歌赋</div>
+					>诗词歌赋</div>
 					<div 
 						class="category-tab" 
 						:class="{active: selectedCategory === 'history'}"
 						@click="selectCategory('history')"
-					>🏛️ 历史故事</div>
+					>历史故事</div>
 					<div 
 						class="category-tab" 
 						:class="{active: selectedCategory === 'idiom'}"
 						@click="selectCategory('idiom')"
-					>🎭 成语典故</div>
+					>成语典故</div>
 				</div>
 			</div>
 			
@@ -49,9 +46,7 @@
 					:key="index"
 				>
 					<div class="book-cover">
-						<div class="cover-pattern">
-							<span class="cover-emoji">{{ book.emoji }}</span>
-						</div>
+						<span class="cover-emoji">{{ book.emoji }}</span>
 					</div>
 					<div class="book-info">
 						<h4 class="book-title">{{ book.title }}</h4>
@@ -62,7 +57,7 @@
 						</div>
 					</div>
 					<div class="book-action">
-						<button class="read-btn">开始学习</button>
+						<i class="iconfont icon-arrow-right"></i>
 					</div>
 				</div>
 			</div>
@@ -244,24 +239,23 @@ export default {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(180deg, #faf8f5 0%, #f5f0e8 100%);
+	background-color: #f5f5f5;
 	overflow-y: auto;
 }
 
-.guoxue-header {
+.header-bar {
 	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 50px;
-	background: linear-gradient(90deg, #8b7355 0%, #a08060 100%);
+	background-color: #31c27c;
 	display: flex;
 	align-items: center;
 	z-index: 10;
-	box-shadow: 0 2px 10px rgba(139, 115, 85, 0.3);
 }
 
-.back-wrapper {
+.back-warpper {
 	margin-left: 15px;
 }
 
@@ -271,61 +265,54 @@ export default {
 	cursor: pointer;
 }
 
-.guoxue-header .title {
+.title {
 	flex: 1;
 	text-align: center;
 	font-size: 18px;
 	color: #fff;
-	font-weight: bold;
+	font-weight: normal;
 	margin-right: 40px;
 }
 
-.guoxue-content {
-	margin-top: 65px;
+.content {
+	margin-top: 60px;
 	padding: 0 15px 80px;
 }
 
 .welcome-card {
-	background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c0 100%);
-	border-radius: 15px;
-	padding: 20px;
-	margin-bottom: 20px;
-	border: 2px solid #d4c4a8;
+	background-color: #fff;
+	border-radius: 10px;
+	padding: 15px;
+	margin-bottom: 15px;
+	text-align: center;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.decoration {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	margin-bottom: 10px;
+.welcome-icon {
+	font-size: 36px;
+	display: block;
+	margin-bottom: 8px;
 }
 
-.deco-left, .deco-right {
+.welcome-text {
 	font-size: 16px;
-	color: #8b7355;
-}
-
-.deco-text {
-	font-size: 16px;
-	color: #8b7355;
+	color: #31c27c;
 	font-weight: bold;
-	margin: 0 10px;
-	letter-spacing: 2px;
+	margin-bottom: 6px;
 }
 
 .welcome-desc {
 	font-size: 13px;
-	color: #9e8a6c;
-	text-align: center;
+	color: #999;
 	line-height: 1.5;
 }
 
-.category-section {
-	background: rgba(255, 255, 255, 0.8);
-	border-radius: 15px;
+.filter-section {
+	background-color: #fff;
+	border-radius: 10px;
 	padding: 15px;
-	margin-bottom: 20px;
-	border: 1px solid #e0d5c0;
+	margin-bottom: 15px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .category-tabs {
@@ -338,97 +325,80 @@ export default {
 	flex: 1;
 	min-width: 70px;
 	padding: 10px 12px;
-	background: #faf8f5;
-	border-radius: 10px;
+	background-color: #f5f5f5;
+	border-radius: 20px;
 	text-align: center;
 	font-size: 12px;
-	color: #8b7355;
+	color: #666;
 	cursor: pointer;
-	transition: all 0.3s ease;
-	border: 1px solid #e0d5c0;
+	transition: all 0.2s ease;
 }
 
 .category-tab.active {
-	background: linear-gradient(135deg, #8b7355 0%, #a08060 100%);
+	background-color: #31c27c;
 	color: #fff;
-	box-shadow: 0 4px 10px rgba(139, 115, 85, 0.3);
-	border: none;
 }
 
 .book-list {
 	display: flex;
 	flex-direction: column;
-	gap: 15px;
+	gap: 10px;
 }
 
 .book-item {
 	display: flex;
-	background: rgba(255, 255, 255, 0.9);
-	border-radius: 15px;
+	align-items: center;
+	background-color: #fff;
+	border-radius: 10px;
 	padding: 15px;
-	box-shadow: 0 4px 15px rgba(139, 115, 85, 0.1);
-	border: 1px solid #e8e0d0;
-	transition: all 0.3s ease;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease;
 }
 
 .book-item:active {
 	transform: scale(0.98);
+	background-color: #fafafa;
 }
 
 .book-cover {
-	width: 80px;
-	height: 100px;
-	background: linear-gradient(135deg, #c4a77d 0%, #b09060 100%);
-	border-radius: 8px;
+	width: 50px;
+	height: 60px;
+	background: linear-gradient(135deg, #8b7355 0%, #a08060 100%);
+	border-radius: 6px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin-right: 15px;
+	margin-right: 12px;
 	flex-shrink: 0;
-	box-shadow: 2px 2px 8px rgba(139, 115, 85, 0.3);
-}
-
-.cover-pattern {
-	width: 70px;
-	height: 90px;
-	background: linear-gradient(135deg, #d4b78d 0%, #c4a77d 100%);
-	border-radius: 4px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border: 1px solid #b09060;
 }
 
 .cover-emoji {
-	font-size: 40px;
+	font-size: 28px;
 }
 
 .book-info {
 	flex: 1;
 	min-width: 0;
-	display: flex;
-	flex-direction: column;
 }
 
 .book-title {
-	font-size: 16px;
-	color: #5d4e37;
+	font-size: 15px;
+	color: #333;
 	font-weight: bold;
-	margin-bottom: 4px;
+	margin-bottom: 3px;
 }
 
 .book-author {
 	font-size: 11px;
-	color: #9e8a6c;
-	margin-bottom: 6px;
+	color: #999;
+	margin-bottom: 5px;
 }
 
 .book-desc {
 	font-size: 12px;
-	color: #7d6e55;
+	color: #666;
 	line-height: 1.4;
-	margin-bottom: 8px;
-	flex: 1;
+	margin-bottom: 6px;
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
@@ -438,35 +408,24 @@ export default {
 .book-tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: 5px;
 }
 
 .book-tag {
 	font-size: 10px;
-	padding: 3px 8px;
-	background: #f5e6d3;
+	padding: 2px 8px;
+	background-color: #f5e6d3;
 	color: #8b7355;
 	border-radius: 10px;
 }
 
 .book-action {
-	display: flex;
-	align-items: center;
 	margin-left: 10px;
 	flex-shrink: 0;
 }
 
-.read-btn {
-	font-size: 13px;
-	color: #fff;
-	background: linear-gradient(135deg, #8b7355 0%, #a08060 100%);
-	border: none;
-	padding: 8px 16px;
-	border-radius: 20px;
-	cursor: pointer;
-}
-
-.read-btn:active {
-	background: linear-gradient(135deg, #7d6548 0%, #8b7355 100%);
+.book-action .iconfont {
+	font-size: 14px;
+	color: #ccc;
 }
 </style>

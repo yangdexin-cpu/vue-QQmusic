@@ -1,13 +1,13 @@
 <template>
 	<div class="children-container">
-		<div class="children-header">
-			<div class="back-wrapper">
+		<div class="header-bar">
+			<div class="back-warpper">
 				<i class="iconfont icon-zuojiantou back-i" @click="back"></i>
 			</div>
 			<h2 class="title">儿童模式</h2>
 		</div>
 		
-		<div class="children-content">
+		<div class="content">
 			<div class="welcome-card">
 				<span class="welcome-icon">🎈</span>
 				<p class="welcome-text">欢迎来到儿童乐园！</p>
@@ -15,28 +15,48 @@
 			</div>
 			
 			<div class="category-grid">
-				<div class="category-card song-card" @click="goToSong">
-					<div class="category-icon">🎵</div>
-					<h3 class="category-name">儿歌</h3>
-					<p class="category-desc">好听的儿歌陪伴成长</p>
+				<div class="category-card" @click="goToSong">
+					<div class="category-icon song-icon">🎵</div>
+					<div class="category-info">
+						<h3 class="category-name">儿歌</h3>
+						<p class="category-desc">好听的儿歌陪伴成长</p>
+					</div>
+					<div class="category-arrow">
+						<i class="iconfont icon-arrow-right"></i>
+					</div>
 				</div>
 				
-				<div class="category-card story-card" @click="goToStory">
-					<div class="category-icon">📖</div>
-					<h3 class="category-name">故事</h3>
-					<p class="category-desc">精彩故事开阔眼界</p>
+				<div class="category-card" @click="goToStory">
+					<div class="category-icon story-icon">📖</div>
+					<div class="category-info">
+						<h3 class="category-name">故事</h3>
+						<p class="category-desc">精彩故事开阔眼界</p>
+					</div>
+					<div class="category-arrow">
+						<i class="iconfont icon-arrow-right"></i>
+					</div>
 				</div>
 				
-				<div class="category-card guoxue-card" @click="goToGuoxue">
-					<div class="category-icon">📚</div>
-					<h3 class="category-name">国学</h3>
-					<p class="category-desc">经典国学启迪智慧</p>
+				<div class="category-card" @click="goToGuoxue">
+					<div class="category-icon guoxue-icon">📚</div>
+					<div class="category-info">
+						<h3 class="category-name">国学</h3>
+						<p class="category-desc">经典国学启迪智慧</p>
+					</div>
+					<div class="category-arrow">
+						<i class="iconfont icon-arrow-right"></i>
+					</div>
 				</div>
 				
-				<div class="category-card animation-card" @click="goToAnimation">
-					<div class="category-icon">🎬</div>
-					<h3 class="category-name">动画</h3>
-					<p class="category-desc">趣味动画欢乐多</p>
+				<div class="category-card" @click="goToAnimation">
+					<div class="category-icon animation-icon">🎬</div>
+					<div class="category-info">
+						<h3 class="category-name">动画</h3>
+						<p class="category-desc">趣味动画欢乐多</p>
+					</div>
+					<div class="category-arrow">
+						<i class="iconfont icon-arrow-right"></i>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -73,24 +93,23 @@ export default {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%);
+	background-color: #f5f5f5;
 	overflow-y: auto;
 }
 
-.children-header {
+.header-bar {
 	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 50px;
-	background: linear-gradient(90deg, #ff9a56 0%, #ff6b6b 100%);
+	background-color: #31c27c;
 	display: flex;
 	align-items: center;
 	z-index: 10;
-	box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
 }
 
-.back-wrapper {
+.back-warpper {
 	margin-left: 15px;
 }
 
@@ -100,80 +119,108 @@ export default {
 	cursor: pointer;
 }
 
-.children-header .title {
+.title {
 	flex: 1;
 	text-align: center;
 	font-size: 18px;
 	color: #fff;
-	font-weight: bold;
+	font-weight: normal;
 	margin-right: 40px;
 }
 
-.children-content {
-	margin-top: 65px;
+.content {
+	margin-top: 60px;
 	padding: 0 15px 80px;
 }
 
 .welcome-card {
-	background: rgba(255, 255, 255, 0.9);
-	border-radius: 15px;
+	background-color: #fff;
+	border-radius: 10px;
 	padding: 20px;
-	margin-bottom: 20px;
+	margin-bottom: 15px;
 	text-align: center;
-	box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .welcome-icon {
-	font-size: 40px;
+	font-size: 36px;
 	display: block;
-	margin-bottom: 10px;
-}
-
-.welcome-text {
-	font-size: 18px;
-	color: #ff6b6b;
-	font-weight: bold;
 	margin-bottom: 8px;
 }
 
+.welcome-text {
+	font-size: 16px;
+	color: #31c27c;
+	font-weight: bold;
+	margin-bottom: 6px;
+}
+
 .welcome-desc {
-	font-size: 14px;
-	color: #666;
+	font-size: 13px;
+	color: #999;
 	line-height: 1.5;
 }
 
 .category-grid {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 15px;
+	flex-direction: column;
+	gap: 10px;
 }
 
 .category-card {
-	width: calc(50% - 8px);
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 15px;
-	padding: 25px 15px;
-	text-align: center;
+	display: flex;
+	align-items: center;
+	background-color: #fff;
+	border-radius: 10px;
+	padding: 15px;
 	cursor: pointer;
-	transition: all 0.3s ease;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease;
 }
 
 .category-card:active {
-	transform: scale(0.95);
+	transform: scale(0.98);
+	background-color: #fafafa;
 }
 
 .category-icon {
-	font-size: 50px;
-	margin-bottom: 12px;
-	display: block;
+	width: 50px;
+	height: 50px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 28px;
+	margin-right: 15px;
+	flex-shrink: 0;
+}
+
+.song-icon {
+	background-color: #e8f5e9;
+}
+
+.story-icon {
+	background-color: #f3e5f5;
+}
+
+.guoxue-icon {
+	background-color: #fff3e0;
+}
+
+.animation-icon {
+	background-color: #e3f2fd;
+}
+
+.category-info {
+	flex: 1;
+	min-width: 0;
 }
 
 .category-name {
-	font-size: 18px;
+	font-size: 16px;
+	color: #333;
 	font-weight: bold;
-	margin-bottom: 6px;
+	margin-bottom: 3px;
 }
 
 .category-desc {
@@ -181,35 +228,13 @@ export default {
 	color: #999;
 }
 
-.song-card {
-	border-top: 4px solid #4ecdc4;
+.category-arrow {
+	margin-left: 10px;
+	flex-shrink: 0;
 }
 
-.song-card .category-name {
-	color: #4ecdc4;
-}
-
-.story-card {
-	border-top: 4px solid #a855f7;
-}
-
-.story-card .category-name {
-	color: #a855f7;
-}
-
-.guoxue-card {
-	border-top: 4px solid #8b7355;
-}
-
-.guoxue-card .category-name {
-	color: #8b7355;
-}
-
-.animation-card {
-	border-top: 4px solid #f472b6;
-}
-
-.animation-card .category-name {
-	color: #f472b6;
+.category-arrow .iconfont {
+	font-size: 14px;
+	color: #ccc;
 }
 </style>

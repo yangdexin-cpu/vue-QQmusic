@@ -77,29 +77,27 @@ export default new Router({
     {
       path:'/children',
       name:'children',
-      component:() => import('./views/Children.vue'),
-      children:[
-        {
-          path:'/children/song',
-          name:'childrenSong',
-          component:() => import('./views/ChildrenSong.vue')
-        },
-        {
-          path:'/children/story',
-          name:'childrenStory',
-          component:() => import('./views/ChildrenStory.vue')
-        },
-        {
-          path:'/children/guoxue',
-          name:'childrenGuoxue',
-          component:() => import('./views/ChildrenGuoxue.vue')
-        },
-        {
-          path:'/children/animation',
-          name:'childrenAnimation',
-          component:() => import('./views/ChildrenAnimation.vue')
-        }
-      ]
+      component:() => import('./views/Children.vue')
+    },
+    {
+      path:'/children/song',
+      name:'childrenSong',
+      component:() => import('./views/ChildrenSong.vue')
+    },
+    {
+      path:'/children/story',
+      name:'childrenStory',
+      component:() => import('./views/ChildrenStory.vue')
+    },
+    {
+      path:'/children/guoxue',
+      name:'childrenGuoxue',
+      component:() => import('./views/ChildrenGuoxue.vue')
+    },
+    {
+      path:'/children/animation',
+      name:'childrenAnimation',
+      component:() => import('./views/ChildrenAnimation.vue')
     }
   ]
 })

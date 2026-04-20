@@ -1,39 +1,36 @@
 <template>
 	<div class="animation-container">
-		<div class="animation-header">
-			<div class="back-wrapper">
+		<div class="header-bar">
+			<div class="back-warpper">
 				<i class="iconfont icon-zuojiantou back-i" @click="back"></i>
 			</div>
-			<h2 class="title">🎬 动画乐园</h2>
-			<div class="header-deco">
-				<span class="star">⭐</span>
-				<span class="star">🌟</span>
-				<span class="star">✨</span>
-			</div>
+			<h2 class="title">动画乐园</h2>
 		</div>
 		
-		<div class="animation-content">
-			<div class="category-tabs">
-				<div 
-					class="category-tab" 
-					:class="{active: selectedCategory === 'all'}"
-					@click="selectCategory('all')"
-				>🎀 全部</div>
-				<div 
-					class="category-tab" 
-					:class="{active: selectedCategory === 'classic'}"
-					@click="selectCategory('classic')"
-				>🏆 经典</div>
-				<div 
-					class="category-tab" 
-					:class="{active: selectedCategory === 'educational'}"
-					@click="selectCategory('educational')"
-				>📚 益智</div>
-				<div 
-					class="category-tab" 
-					:class="{active: selectedCategory === 'adventure'}"
-					@click="selectCategory('adventure')"
-				>🗺️ 冒险</div>
+		<div class="content">
+			<div class="filter-section">
+				<div class="category-tabs">
+					<div 
+						class="category-tab" 
+						:class="{active: selectedCategory === 'all'}"
+						@click="selectCategory('all')"
+					>全部</div>
+					<div 
+						class="category-tab" 
+						:class="{active: selectedCategory === 'classic'}"
+						@click="selectCategory('classic')"
+					>经典</div>
+					<div 
+						class="category-tab" 
+						:class="{active: selectedCategory === 'educational'}"
+						@click="selectCategory('educational')"
+					>益智</div>
+					<div 
+						class="category-tab" 
+						:class="{active: selectedCategory === 'adventure'}"
+						@click="selectCategory('adventure')"
+					>冒险</div>
+				</div>
 			</div>
 			
 			<div class="animation-grid">
@@ -43,20 +40,13 @@
 					:key="index"
 				>
 					<div class="animation-cover">
-						<div class="cover-image">
-							<span class="cover-emoji">{{ animation.emoji }}</span>
-						</div>
-						<div class="play-overlay">
-							<div class="play-btn">
-								<i class="iconfont icon-play_icon"></i>
-							</div>
-						</div>
+						<span class="cover-emoji">{{ animation.emoji }}</span>
 					</div>
 					<div class="animation-info">
 						<h4 class="animation-title">{{ animation.title }}</h4>
 						<div class="animation-meta">
-							<span class="animation-episodes">📺 {{ animation.episodes }}</span>
-							<span class="animation-duration">⏱️ {{ animation.duration }}</span>
+							<span class="animation-episodes">{{ animation.episodes }}</span>
+							<span class="animation-duration">{{ animation.duration }}</span>
 						</div>
 						<div class="animation-tags">
 							<span class="animation-tag" v-for="(tag, tagIndex) in animation.tags" :key="tagIndex">{{ tag }}</span>
@@ -232,52 +222,23 @@ export default {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 100%);
+	background-color: #f5f5f5;
 	overflow-y: auto;
 }
 
-.animation-header {
+.header-bar {
 	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 50px;
-	background: linear-gradient(90deg, #f472b6 0%, #ec4899 100%);
+	background-color: #31c27c;
 	display: flex;
 	align-items: center;
 	z-index: 10;
-	box-shadow: 0 2px 10px rgba(244, 114, 182, 0.3);
-	overflow: hidden;
 }
 
-.header-deco {
-	position: absolute;
-	right: 15px;
-	top: 50%;
-	transform: translateY(-50%);
-	display: flex;
-	gap: 5px;
-}
-
-.star {
-	font-size: 14px;
-	animation: twinkle 1.5s ease-in-out infinite;
-}
-
-.star:nth-child(2) {
-	animation-delay: 0.3s;
-}
-
-.star:nth-child(3) {
-	animation-delay: 0.6s;
-}
-
-@keyframes twinkle {
-	0%, 100% { opacity: 1; transform: scale(1); }
-	50% { opacity: 0.6; transform: scale(0.8); }
-}
-
-.back-wrapper {
+.back-warpper {
 	margin-left: 15px;
 }
 
@@ -287,50 +248,50 @@ export default {
 	cursor: pointer;
 }
 
-.animation-header .title {
+.title {
 	flex: 1;
 	text-align: center;
 	font-size: 18px;
 	color: #fff;
-	font-weight: bold;
-	margin-right: 80px;
+	font-weight: normal;
+	margin-right: 40px;
 }
 
-.animation-content {
-	margin-top: 65px;
-	padding: 0 10px 80px;
+.content {
+	margin-top: 60px;
+	padding: 0 15px 80px;
+}
+
+.filter-section {
+	background-color: #fff;
+	border-radius: 10px;
+	padding: 15px;
+	margin-bottom: 15px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .category-tabs {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	margin-bottom: 15px;
-	background: rgba(255, 255, 255, 0.9);
-	padding: 12px;
-	border-radius: 15px;
-	box-shadow: 0 4px 15px rgba(244, 114, 182, 0.1);
+	gap: 10px;
 }
 
 .category-tab {
 	flex: 1;
 	min-width: 60px;
-	padding: 8px 12px;
-	background: #fff0f5;
+	padding: 10px 12px;
+	background-color: #f5f5f5;
 	border-radius: 20px;
 	text-align: center;
-	font-size: 12px;
-	color: #ec4899;
+	font-size: 13px;
+	color: #666;
 	cursor: pointer;
-	transition: all 0.3s ease;
-	border: 2px solid #fce7f3;
+	transition: all 0.2s ease;
 }
 
 .category-tab.active {
-	background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+	background-color: #31c27c;
 	color: #fff;
-	box-shadow: 0 4px 10px rgba(244, 114, 182, 0.4);
-	border: none;
 }
 
 .animation-grid {
@@ -341,11 +302,11 @@ export default {
 
 .animation-card {
 	width: calc(50% - 6px);
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 15px;
+	background-color: #fff;
+	border-radius: 10px;
 	overflow: hidden;
-	box-shadow: 0 4px 15px rgba(244, 114, 182, 0.1);
-	transition: all 0.3s ease;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease;
 }
 
 .animation-card:active {
@@ -353,54 +314,15 @@ export default {
 }
 
 .animation-cover {
-	position: relative;
-	height: 120px;
-	background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-}
-
-.cover-image {
+	height: 100px;
+	background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
 
 .cover-emoji {
-	font-size: 60px;
-}
-
-.play-overlay {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background: rgba(0, 0, 0, 0.3);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	opacity: 0;
-	transition: all 0.3s ease;
-}
-
-.play-btn {
-	width: 50px;
-	height: 50px;
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.play-btn .iconfont {
-	font-size: 20px;
-	color: #ec4899;
-	margin-left: 3px;
+	font-size: 50px;
 }
 
 .animation-info {
@@ -411,7 +333,7 @@ export default {
 	font-size: 14px;
 	color: #333;
 	font-weight: bold;
-	margin-bottom: 8px;
+	margin-bottom: 6px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -419,8 +341,8 @@ export default {
 
 .animation-meta {
 	display: flex;
-	gap: 12px;
-	margin-bottom: 8px;
+	gap: 10px;
+	margin-bottom: 6px;
 }
 
 .animation-episodes, .animation-duration {
@@ -431,14 +353,14 @@ export default {
 .animation-tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 5px;
+	gap: 4px;
 }
 
 .animation-tag {
 	font-size: 9px;
-	padding: 2px 8px;
-	background: #fff0f5;
-	color: #ec4899;
+	padding: 2px 6px;
+	background-color: #e8f5e9;
+	color: #31c27c;
 	border-radius: 10px;
 }
 </style>

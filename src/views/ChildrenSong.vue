@@ -1,14 +1,14 @@
 <template>
 	<div class="song-container">
-		<div class="song-header">
-			<div class="back-wrapper">
+		<div class="header-bar">
+			<div class="back-warpper">
 				<i class="iconfont icon-zuojiantou back-i" @click="back"></i>
 			</div>
-			<h2 class="title">🎵 儿歌乐园</h2>
+			<h2 class="title">儿歌乐园</h2>
 		</div>
 		
-		<div class="song-content">
-			<div class="age-section">
+		<div class="content">
+			<div class="filter-section">
 				<p class="section-label">选择年龄段：</p>
 				<div class="age-tabs">
 					<div 
@@ -224,24 +224,23 @@ export default {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(180deg, #e0f7fa 0%, #b2ebf2 100%);
+	background-color: #f5f5f5;
 	overflow-y: auto;
 }
 
-.song-header {
+.header-bar {
 	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 50px;
-	background: linear-gradient(90deg, #4ecdc4 0%, #44a08d 100%);
+	background-color: #31c27c;
 	display: flex;
 	align-items: center;
 	z-index: 10;
-	box-shadow: 0 2px 10px rgba(78, 205, 196, 0.3);
 }
 
-.back-wrapper {
+.back-warpper {
 	margin-left: 15px;
 }
 
@@ -251,31 +250,31 @@ export default {
 	cursor: pointer;
 }
 
-.song-header .title {
+.title {
 	flex: 1;
 	text-align: center;
 	font-size: 18px;
 	color: #fff;
-	font-weight: bold;
+	font-weight: normal;
 	margin-right: 40px;
 }
 
-.song-content {
-	margin-top: 65px;
+.content {
+	margin-top: 60px;
 	padding: 0 15px 80px;
 }
 
-.age-section {
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 15px;
+.filter-section {
+	background-color: #fff;
+	border-radius: 10px;
 	padding: 15px;
-	margin-bottom: 20px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	margin-bottom: 15px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .section-label {
 	font-size: 14px;
-	color: #666;
+	color: #333;
 	margin-bottom: 12px;
 	font-weight: bold;
 }
@@ -289,56 +288,56 @@ export default {
 .age-tab {
 	flex: 1;
 	min-width: 60px;
-	padding: 10px 15px;
-	background: #f5f5f5;
+	padding: 10px 12px;
+	background-color: #f5f5f5;
 	border-radius: 20px;
 	text-align: center;
 	font-size: 14px;
 	color: #666;
 	cursor: pointer;
-	transition: all 0.3s ease;
+	transition: all 0.2s ease;
 }
 
 .age-tab.active {
-	background: linear-gradient(90deg, #4ecdc4 0%, #44a08d 100%);
+	background-color: #31c27c;
 	color: #fff;
-	box-shadow: 0 4px 10px rgba(78, 205, 196, 0.4);
 }
 
 .song-list {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 10px;
 }
 
 .song-item {
 	display: flex;
 	align-items: center;
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 15px;
-	padding: 15px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-	transition: all 0.3s ease;
+	background-color: #fff;
+	border-radius: 10px;
+	padding: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease;
 }
 
 .song-item:active {
 	transform: scale(0.98);
+	background-color: #fafafa;
 }
 
 .song-cover {
-	width: 60px;
-	height: 60px;
-	background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
-	border-radius: 12px;
+	width: 50px;
+	height: 50px;
+	background: linear-gradient(135deg, #31c27c 0%, #2aa86a 100%);
+	border-radius: 8px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin-right: 15px;
+	margin-right: 12px;
 	flex-shrink: 0;
 }
 
 .cover-emoji {
-	font-size: 30px;
+	font-size: 26px;
 }
 
 .song-info {
@@ -347,10 +346,10 @@ export default {
 }
 
 .song-name {
-	font-size: 16px;
+	font-size: 15px;
 	color: #333;
 	font-weight: bold;
-	margin-bottom: 4px;
+	margin-bottom: 3px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -359,7 +358,7 @@ export default {
 .song-desc {
 	font-size: 12px;
 	color: #999;
-	margin-bottom: 8px;
+	margin-bottom: 6px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -368,21 +367,21 @@ export default {
 .song-tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: 5px;
 }
 
 .song-tag {
 	font-size: 10px;
-	padding: 3px 8px;
-	background: #e0f7fa;
-	color: #4ecdc4;
+	padding: 2px 8px;
+	background-color: #e8f5e9;
+	color: #31c27c;
 	border-radius: 10px;
 }
 
 .song-play {
-	width: 40px;
-	height: 40px;
-	background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+	width: 36px;
+	height: 36px;
+	background: linear-gradient(135deg, #31c27c 0%, #2aa86a 100%);
 	border-radius: 50%;
 	display: flex;
 	align-items: center;
@@ -392,7 +391,7 @@ export default {
 }
 
 .song-play .iconfont {
-	font-size: 16px;
+	font-size: 14px;
 	color: #fff;
 	margin-left: 2px;
 }

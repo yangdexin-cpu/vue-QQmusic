@@ -1,13 +1,13 @@
 <template>
 	<div class="story-container">
-		<div class="story-header">
-			<div class="back-wrapper">
+		<div class="header-bar">
+			<div class="back-warpper">
 				<i class="iconfont icon-zuojiantou back-i" @click="back"></i>
 			</div>
-			<h2 class="title">📖 故事王国</h2>
+			<h2 class="title">故事王国</h2>
 		</div>
 		
-		<div class="story-content">
+		<div class="content">
 			<div class="filter-section">
 				<div class="filter-item">
 					<p class="section-label">选择年龄段：</p>
@@ -42,27 +42,27 @@
 							class="filter-tab category-tab" 
 							:class="{active: selectedCategory === 'fairy'}"
 							@click="selectCategory('fairy')"
-						>🏰 童话</div>
+						>童话</div>
 						<div 
 							class="filter-tab category-tab" 
 							:class="{active: selectedCategory === 'fable'}"
 							@click="selectCategory('fable')"
-						>🦊 寓言</div>
+						>寓言</div>
 						<div 
 							class="filter-tab category-tab" 
 							:class="{active: selectedCategory === 'idiom'}"
 							@click="selectCategory('idiom')"
-						>📜 成语</div>
+						>成语</div>
 						<div 
 							class="filter-tab category-tab" 
 							:class="{active: selectedCategory === 'science'}"
 							@click="selectCategory('science')"
-						>🔬 科普</div>
+						>科普</div>
 						<div 
 							class="filter-tab category-tab" 
 							:class="{active: selectedCategory === 'sleep'}"
 							@click="selectCategory('sleep')"
-						>🌙 睡前</div>
+						>睡前</div>
 					</div>
 				</div>
 			</div>
@@ -80,12 +80,12 @@
 						<h4 class="story-title">{{ story.title }}</h4>
 						<p class="story-preview">{{ story.preview }}</p>
 						<div class="story-meta">
-							<span class="story-duration">⏱️ {{ story.duration }}</span>
-							<span class="story-level">⭐ {{ story.level }}</span>
+							<span class="story-duration">{{ story.duration }}</span>
+							<span class="story-level">{{ story.level }}</span>
 						</div>
 					</div>
-					<div class="story-action">
-						<span class="action-text">播放</span>
+					<div class="story-play">
+						<i class="iconfont icon-play_icon"></i>
 					</div>
 				</div>
 			</div>
@@ -462,24 +462,23 @@ export default {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
+	background-color: #f5f5f5;
 	overflow-y: auto;
 }
 
-.story-header {
+.header-bar {
 	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 50px;
-	background: linear-gradient(90deg, #a855f7 0%, #7c3aed 100%);
+	background-color: #31c27c;
 	display: flex;
 	align-items: center;
 	z-index: 10;
-	box-shadow: 0 2px 10px rgba(168, 85, 247, 0.3);
 }
 
-.back-wrapper {
+.back-warpper {
 	margin-left: 15px;
 }
 
@@ -489,26 +488,26 @@ export default {
 	cursor: pointer;
 }
 
-.story-header .title {
+.title {
 	flex: 1;
 	text-align: center;
 	font-size: 18px;
 	color: #fff;
-	font-weight: bold;
+	font-weight: normal;
 	margin-right: 40px;
 }
 
-.story-content {
-	margin-top: 65px;
+.content {
+	margin-top: 60px;
 	padding: 0 15px 80px;
 }
 
 .filter-section {
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 15px;
+	background-color: #fff;
+	border-radius: 10px;
 	padding: 15px;
-	margin-bottom: 20px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	margin-bottom: 15px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .filter-item {
@@ -521,7 +520,7 @@ export default {
 
 .section-label {
 	font-size: 14px;
-	color: #666;
+	color: #333;
 	margin-bottom: 12px;
 	font-weight: bold;
 }
@@ -534,19 +533,18 @@ export default {
 
 .filter-tab {
 	padding: 8px 14px;
-	background: #f5f5f5;
-	border-radius: 15px;
+	background-color: #f5f5f5;
+	border-radius: 20px;
 	text-align: center;
 	font-size: 13px;
 	color: #666;
 	cursor: pointer;
-	transition: all 0.3s ease;
+	transition: all 0.2s ease;
 }
 
 .filter-tab.active {
-	background: linear-gradient(90deg, #a855f7 0%, #7c3aed 100%);
+	background-color: #31c27c;
 	color: #fff;
-	box-shadow: 0 4px 10px rgba(168, 85, 247, 0.4);
 }
 
 .category-tab {
@@ -557,37 +555,38 @@ export default {
 .story-list {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 10px;
 }
 
 .story-item {
 	display: flex;
 	align-items: center;
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 15px;
-	padding: 15px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-	transition: all 0.3s ease;
+	background-color: #fff;
+	border-radius: 10px;
+	padding: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease;
 }
 
 .story-item:active {
 	transform: scale(0.98);
+	background-color: #fafafa;
 }
 
 .story-cover {
-	width: 70px;
-	height: 70px;
-	background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
-	border-radius: 12px;
+	width: 50px;
+	height: 50px;
+	background: linear-gradient(135deg, #31c27c 0%, #2aa86a 100%);
+	border-radius: 8px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin-right: 15px;
+	margin-right: 12px;
 	flex-shrink: 0;
 }
 
 .cover-emoji {
-	font-size: 35px;
+	font-size: 26px;
 }
 
 .story-info {
@@ -596,10 +595,10 @@ export default {
 }
 
 .story-title {
-	font-size: 16px;
+	font-size: 15px;
 	color: #333;
 	font-weight: bold;
-	margin-bottom: 6px;
+	margin-bottom: 4px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -608,7 +607,7 @@ export default {
 .story-preview {
 	font-size: 12px;
 	color: #999;
-	margin-bottom: 8px;
+	margin-bottom: 6px;
 	line-height: 1.4;
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
@@ -618,28 +617,29 @@ export default {
 
 .story-meta {
 	display: flex;
-	gap: 15px;
+	gap: 12px;
 }
 
 .story-duration, .story-level {
 	font-size: 11px;
-	color: #a855f7;
+	color: #31c27c;
 }
 
-.story-action {
+.story-play {
+	width: 36px;
+	height: 36px;
+	background: linear-gradient(135deg, #31c27c 0%, #2aa86a 100%);
+	border-radius: 50%;
 	display: flex;
-	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	margin-left: 10px;
 	flex-shrink: 0;
 }
 
-.action-text {
-	font-size: 12px;
-	color: #a855f7;
-	font-weight: bold;
-	padding: 8px 16px;
-	border: 2px solid #a855f7;
-	border-radius: 20px;
+.story-play .iconfont {
+	font-size: 14px;
+	color: #fff;
+	margin-left: 2px;
 }
 </style>
