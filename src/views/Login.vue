@@ -39,7 +39,7 @@ export default {
 		back() {
 			this.$router.go(-1)
 		},
-		handleLogin() {
+		async handleLogin() {
 			this.errorMsg = ''
 			
 			if (!this.phone) {
@@ -57,7 +57,7 @@ export default {
 				return
 			}
 			
-			const result = this.loginUser({
+			const result = await this.loginUser({
 				phone: this.phone,
 				password: this.password
 			})
